@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak | AJ AHIDJO</title>
+    <style>
+        :root { --gold: #FFD700; --dark: #050505; }
+        body { background-color: var(--dark); color: white; font-family: 'Segoe UI', sans-serif; margin: 0; text-align: center; }
+        
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: radial-gradient(circle, #1a3a30 0%, #000 80%); }
+        .hero h1 { font-size: 5rem; color: var(--gold); text-shadow: 0 0 20px var(--gold); }
+
+        /* The Amazing Celebration Box */
+        #celebration-box {
+            display: none;
+            padding: 50px;
+            margin: 50px auto;
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+            animation: fire-glow 2s infinite alternate;
+        }
+
+        @keyframes fire-glow {
+            from { box-shadow: 0 0 20px var(--gold); }
+            to { box-shadow: 0 0 60px var(--gold), 0 0 100px #ff4500; }
+        }
+
+        .sparkle { color: var(--gold); font-size: 3rem; font-weight: bold; text-transform: uppercase; }
+
+        .takbiraat-box { background: rgba(255, 255, 255, 0.05); padding: 30px; border-radius: 15px; border: 1px solid var(--gold); color: var(--gold); margin: 20px; }
+        
+        /* Countdown styling */
+        #timer-display { font-size: 3rem; color: var(--gold); font-weight: bold; text-shadow: 0 0 15px var(--gold); margin-top: 15px; }
+
+        button { background: var(--gold); border: none; padding: 15px 30px; border-radius: 50px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1 class="arabic-hero">عيد مبارك</h1>
+        <p>Waiting for the blessing of Eid...</p>
+        <button onclick="document.getElementById('content').scrollIntoView({behavior:'smooth'})">See Special Gift</button>
+    </header>
+
+    <div id="content">
+        <div class="takbiraat-box">
+            <p style="font-size: 1.5rem;">اللّهُ أَكْبَرُ، اللّهُ أَكْبَرُ، اللّهُ أَكْبَرُ، لاَ إِلَهَ إِلاَّ اللّهُ، وَاللّهُ أَكْبَرُ، اللّهُ أَكْبَرُ، وَلِلّهِ الْحَمْدُ
+            اللّهُ أَكْبَرُ كَبِيراً، وَالْحَمْدُ لِلّهِ كَثِيراً، وَسُبْحَانَ اللّهِ العظيم بُكْرَةً وَأَصِيلاً
+            لاَ إِلَهَ إِلاَّ اللّهُ وَحْدَهُ، </p>
+            
+            <button onclick="toggleAudio()">🔊 Play Takbiraat</button>
+            <audio id="takbirAudio" loop><source src="takbiraat.mp3" type="audio/mpeg"></audio>
+            
+            <!-- Glowing Timer -->
+            <div id="timer-display">10</div>
+        </div>
+
+        <!-- The Amazing Hidden Message -->
+        <div id="celebration-box">
+            <div class="sparkle">✨ EID MUBARAK BY AJ AHIDJO ✨</div>
+            <p style="font-size: 1.5rem; color: white;">🌙✨The day is lit with joy and your heart is blessed</p>
+            <p>✨May your Eid be as bright as the stars</p>
+            <p>🌙✨May Allah grant us the opportunity to witness and celebrate Eid again next year in peace, happiness, and good health </p>
+        </div>
+    </div>
+
+    <script>
+        // Countdown and reveal logic
+        let timeLeft = 5;
+        const timerElement = document.getElementById("timer-display");
+        const celebrationBox = document.getElementById("celebration-box");
+
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerElement.innerText = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                timerElement.style.display = "none"; // Hide timer
+                celebrationBox.style.display = "block"; // Show message
+            }
+        }, 1000);
+
+        function toggleAudio() {
+            const audio = document.getElementById("takbirAudio");
+            audio.paused ? audio.play() : audio.pause();
+        }
+    </script>
+</body>
+</html>
